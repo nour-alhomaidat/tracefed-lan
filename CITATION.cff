@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TraceFed-LAN: Retrospective, Peer-Observed Contact Tracing for Proactive and Reversible Worm Containment in Local Area Networks"
+type: software
+authors:
+  - family-names: ALHomaidat
+    given-names: Nour Ali Eid
+    affiliation: "Department of Computer Engineering, Al-Hussein Bin Talal University, Ma'an, Jordan"
+  - family-names: Alqudah
+    given-names: Bilal
+    affiliation: "Department of Computer Engineering, Al-Hussein Bin Talal University, Ma'an, Jordan"
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/nour-alhomaidat/tracefed-lan"
+keywords:
+  - contact tracing
+  - worm containment
+  - peer-observed trust
+  - federated learning
+  - anomaly detection
+  - LAN security

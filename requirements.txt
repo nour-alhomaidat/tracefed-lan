@@ -1,5 +1,9 @@
+# Core (also installed by `pip install .`)
 numpy>=1.26
 cryptography>=42
+# Optional
+pandas>=2.0         # replays of the full UNSW-NB15, CIDDS-001 and CIC-IDS2017 captures
 flwr>=1.20          # only for trustfed/flower_strategy.py
+matplotlib>=3.7     # figures in the notebook
 pytest>=8           # tests
-# mininet is installed with apt on the VM (sudo apt install mininet), not with pip
+# mininet is installed with apt on Linux (sudo apt install mininet), not with pip

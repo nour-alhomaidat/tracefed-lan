@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracefed-lan"
+dynamic = ["version"]
+description = "Retrospective, peer-observed contact tracing for proactive and reversible worm containment in local area networks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Nour Ali Eid ALHomaidat" },
+    { name = "Bilal Alqudah" },
+]
+keywords = [
+    "contact tracing", "worm containment", "quarantine", "lateral movement",
+    "peer-observed trust", "federated learning", "anomaly detection", "LAN security",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Monitoring",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26",
+    "cryptography>=42",
+]
+
+[project.optional-dependencies]
+replay = ["pandas>=2.0"]          # full UNSW-NB15, CIDDS-001 and CIC-IDS2017 replays
+flower = ["flwr>=1.20"]           # trustfed/flower_strategy.py only
+notebook = ["matplotlib>=3.7"]    # figures in notebooks/
+dev = ["pytest>=8"]
+all = ["pandas>=2.0", "flwr>=1.20", "matplotlib>=3.7", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/nour-alhomaidat/tracefed-lan"
+Documentation = "https://github.com/nour-alhomaidat/tracefed-lan/tree/main/docs"
+Source = "https://github.com/nour-alhomaidat/tracefed-lan"
+Issues = "https://github.com/nour-alhomaidat/tracefed-lan/issues"
+
+[project.scripts]
+tracefed-agent = "trustfed.agent:main"
+tracefed-enroll = "trustfed.enroll:main"
+tracefed-get-data = "sim.get_data:main"
+tracefed-run-all = "sim.run_all:main"
+tracefed-outbreak = "sim.unsw_outbreak:main"
+tracefed-live-lab = "sim.live_lab:main"
+tracefed-local-demo = "sim.local_demo:main"
+
+[tool.setuptools]
+packages = ["trustfed", "sim"]
+
+[tool.setuptools.dynamic]
+version = { attr = "trustfed._version.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

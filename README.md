@@ -4,6 +4,31 @@ Retrospective, peer-observed contact tracing for proactive and reversible worm c
 Reference implementation for the paper *TraceFed-LAN: Retrospective, Peer-Observed Contact Tracing for Proactive and Reversible Worm Containment in Local Area Networks*.
 The Python package is still called `trustfed`; exposure tracing lives in `trustfed/exposure.py`.
 
+## Installation
+
+```bash
+git clone https://github.com/nour-alhomaidat/tracefed-lan.git
+cd tracefed-lan
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[all]"                                 # the library, its command-line tools and all extras
+python -m pytest -q
+```
+
+The library needs Python 3.10 or newer and runs on Windows, Linux and macOS. Full instructions, the
+datasets, and how to reproduce every result of the paper locally or in Google Colab are in the
+[documentation](docs/README.md):
+
+| Guide | |
+| --- | --- |
+| [Installation](docs/installation.md) | environments, extras, command-line tools |
+| [Datasets](docs/datasets.md) | download and verify UNSW-NB15, CIDDS-001, CIC-IDS2017 |
+| [Quick start](docs/quickstart.md) | the scheme at work in a few minutes |
+| [Running online](docs/online.md) | Google Colab, nothing to install |
+| [Reproducing the paper](docs/reproducing.md) | every step, and the table or figure it produces |
+| [Real agents](docs/real_agents.md) | local agents, live lab, Mininet, Docker, physical hosts |
+| [Architecture](docs/architecture.md) | modules, and where each equation is implemented |
+| [Troubleshooting](docs/troubleshooting.md) | common problems and fixes |
+
 ## The idea: contact tracing for worms
 
 When a host is found to be spreading (it starts sending attack traffic), the leaders look back over the
@@ -36,8 +61,9 @@ that the code runs. The paper's results come from `python -m sim.run_all` on rea
 
 ## Real data without installing anything
 
-Open `notebooks/TraceFed_Colab.ipynb` in Google Colab (https://colab.research.google.com, then File, Upload
-notebook), upload the project archive when asked, then Runtime, Run all. UNSW-NB15 is downloaded
+Open [`notebooks/TraceFed_Colab.ipynb`](notebooks/TraceFed_Colab.ipynb) in Google Colab (https://colab.research.google.com,
+then File, Open notebook, GitHub, and this repository), then Runtime, Run all. The notebook clones and installs
+the library itself (details in [docs/online.md](docs/online.md)). UNSW-NB15 is downloaded
 automatically, experiments E0, E3 and E6 run in about 3 minutes, and the plots and results are downloaded.
 
 Locally, the same in two commands:
@@ -61,41 +87,52 @@ The paper's run is step `unsw_replay` of `sim.run_all` (`results/v3/unsw_replay/
 
 ## Layout
 
-| Path | What it does | Paper section |
+Every path links to the file. Section numbers refer to the paper; S refers to its supplementary material.
+
+| Path | What it does | Paper |
 | --- | --- | --- |
-| `trustfed/config.py` | default parameters | Table 1 |
-| `trustfed/metrics.py` | 22 posture metrics, score, port verification, EPSS/KEV | 4.1 |
-| `trustfed/behavior.py` | flow features, NumPy autoencoder, peer observations, behavioural trust | 4.2 |
-| `trustfed/trust.py` | combined asymmetric trust, zones, leader election, f+1 majority | 4.3, 4.4 |
-| `trustfed/fl.py` | Krum (default, after trust filtering), FedAvg, trimmed mean, earlier screening + trust-weighted trimmed mean (ablation) | 4.6 |
-| `trustfed/exposure.py` | contact-graph exposure (retrospective, paper), ablations concurrent/cumulative (EXPM), quarantine decay, rollback point | 4.4 |
-| `trustfed/committee.py` | `run_round`: the deterministic round every leader computes | 4.3-4.6 |
-| `trustfed/crypto.py`, `protocol.py` | Ed25519, X25519+HKDF, AES-256-GCM, replay guard, messages | 4.6 |
-| `trustfed/agent.py` | UDP agent run on every host | 5.1 |
-| `trustfed/live.py`, `sim/live_lab.py` | live lab: real TCP traffic between agents, a worm with ground truth (E12) | 5.10 |
-| `trustfed/enforce.py` | nftables rules for the untrusted zone | 4.3 |
-| `trustfed/enroll.py` | one-time key generation and per-host configs | 3 |
-| `trustfed/datasets.py` | CIC-IDS2017 loader, non-IID mapping onto hosts | 5.2 |
-| `trustfed/flower_strategy.py` | the same aggregation as a Flower strategy | 5.1 |
-| `sim/outbreak.py` | worm outbreak with dormant infections, synthetic flows (quick check) | 5.4 |
-| `sim/unsw_outbreak.py`, `trustfed/realdata.py` | the same with real UNSW-NB15 flows: E0, E2, E3, E3b, E6-E8, E10, E11 | 5.5 |
-| `sim/unsw_replay.py`, `sim/get_data.py` | replay of the FULL UNSW-NB15 capture with real IPs and timing | 5.6 |
-| `sim/cic_replay.py` | replay of CIC-IDS2017 (GeneratedLabelledFlows): real LAN 192.168.10.0/24, Monday bootstraps, Tue-Fri replayed; `--inspect` first | 6 |
-| `sim/cidds_replay.py` | replay of CIDDS-001 OpenStack weeks 1-2 (internal attackers) and the worm on its real contact graph (E9) | 5.7, 5.9 |
-| `sim/unraveled_scan.py` | scan of the Unraveled (DAPT2021) labelled flows: attack stages, host pairs and days | 5.6 |
-| `notebooks/TraceFed_Colab.ipynb` | everything above in Google Colab, no local installation | 5.5 |
-| `sim/run_sim.py` | round-level simulator with attackers and baselines (E1-E4, E6) | 5.4 |
-| `sim/local_demo.py` | N real agents on one machine | - |
-| `sim/mininet_topo.py` | star LAN in Mininet (Linux bridge by default: Ubuntu, Kali, WSL2) | 5.1, E5 |
-| `sim/docker_lan.py`, `Dockerfile` | the same LAN as Docker containers (Windows, Kali, Linux, macOS) | 5.1, E5 |
-| `sim/summary.py` | per-round summary of the agents' histories | - |
-| `tests/` | unit tests | - |
+| [`trustfed/config.py`](trustfed/config.py) | default parameters (`Params`) | Table 2 |
+| [`trustfed/metrics.py`](trustfed/metrics.py) | 22 posture metrics, posture score, port verification, EPSS and CISA KEV | 4.1 |
+| [`trustfed/behavior.py`](trustfed/behavior.py) | flow features, NumPy autoencoder, alarm threshold, peer observations, behavioural trust | 4.2 |
+| [`trustfed/trust.py`](trustfed/trust.py) | combined asymmetric trust, zones, leader election, f+1 majority | 4.3, 4.5 |
+| [`trustfed/exposure.py`](trustfed/exposure.py) | contact weights, exposure pressure and score (retrospective, as in the paper), ablations concurrent/cumulative (EXPM), rollback point | 4.4 |
+| [`trustfed/committee.py`](trustfed/committee.py) | `run_round`: the deterministic round every leader computes (strikes, zones, aggregation, result digest) | 4.3-4.6 |
+| [`trustfed/fl.py`](trustfed/fl.py) | local training, Krum (default, after trust filtering), FedAvg, trimmed mean, earlier screening rule (ablation) | 4.6 |
+| [`trustfed/crypto.py`](trustfed/crypto.py) | Ed25519 signatures, X25519 + HKDF, AES-256-GCM, replay guard | 4.7 |
+| [`trustfed/protocol.py`](trustfed/protocol.py) | message types and encoding | 4.7, Table S5 |
+| [`trustfed/agent.py`](trustfed/agent.py) | UDP agent run on every host: reports, input agreement, votes, enforcement | 4.5, 4.7, 5.8 |
+| [`trustfed/enroll.py`](trustfed/enroll.py) | one-time key generation and per-host configuration files | 4.7 |
+| [`trustfed/enforce.py`](trustfed/enforce.py) | zone enforcement: nftables (Linux), Windows Defender Firewall (Windows) | 4.4, 5.1 |
+| [`trustfed/live.py`](trustfed/live.py) | live lab traffic: real TCP connections and a scripted worm with ground truth | 5.10 |
+| [`trustfed/realdata.py`](trustfed/realdata.py) | UNSW-NB15 flow pools for the emulator | 5.2, 5.5 |
+| [`trustfed/flows.py`](trustfed/flows.py) | flow sources used by the agents | 5.1 |
+| [`trustfed/synthetic.py`](trustfed/synthetic.py) | synthetic flows (pipeline checks only) | - |
+| [`trustfed/datasets.py`](trustfed/datasets.py) | CIC-IDS2017 loader, non-IID mapping onto hosts | 6, S3 |
+| [`trustfed/flower_strategy.py`](trustfed/flower_strategy.py) | the same aggregation as a Flower strategy | 5.1 |
+| [`sim/run_all.py`](sim/run_all.py) | runs every experiment of the paper in order, resumable | 5 |
+| [`sim/unsw_outbreak.py`](sim/unsw_outbreak.py) | trace-driven LAN with real UNSW-NB15 flows: E0, E2, E3, E3b, E3c, E6-E8, E10, E11, E13 (PARETO), EXPM, TUNE, SENS | 5.5, Table 3, S1 |
+| [`sim/get_data.py`](sim/get_data.py) | downloads UNSW-NB15 and verifies its SHA-256 | 5.2 |
+| [`sim/unsw_replay.py`](sim/unsw_replay.py) | replay of the full UNSW-NB15 capture with real IPs and timing | 5.6 |
+| [`sim/cidds_replay.py`](sim/cidds_replay.py) | replay of CIDDS-001 weeks 1-2 (internal attackers), and a worm on its real contact graph (E9) | 5.7, 5.9 |
+| [`sim/cic_replay.py`](sim/cic_replay.py) | replay of CIC-IDS2017 (GeneratedLabelledFlows); `--inspect` first | 6, S3 |
+| [`sim/unraveled_scan.py`](sim/unraveled_scan.py) | scan of the Unraveled (DAPT2021) labelled flows | 5.6 |
+| [`sim/live_lab.py`](sim/live_lab.py) | live lab: ten real agents, real TCP traffic, scripted worm (E12) | 5.10 |
+| [`sim/local_demo.py`](sim/local_demo.py) | N real agents on this machine; committee tests under faults and packet loss (E4, E5) | 5.8 |
+| [`sim/mininet_topo.py`](sim/mininet_topo.py) | the LAN in Mininet (Linux bridge by default: Ubuntu, Kali, WSL2) | 5.1 |
+| [`sim/docker_lan.py`](sim/docker_lan.py) | the same LAN as Docker containers (with `Dockerfile`) | 5.1 |
+| [`sim/outbreak.py`](sim/outbreak.py) | worm outbreak with synthetic flows (quick check) | - |
+| [`sim/run_sim.py`](sim/run_sim.py) | earlier round-level simulator with synthetic attackers | - |
+| [`sim/summary.py`](sim/summary.py) | per-round summary of the agents' histories | - |
+| [`notebooks/TraceFed_Colab.ipynb`](notebooks/TraceFed_Colab.ipynb) | the experiments in Google Colab, nothing to install | 5.5, 5.6 |
+| [`tests/test_core.py`](tests/test_core.py) | unit and integration tests | - |
+| [`results/v3/`](results/v3/) | the `summary.json` behind every table and figure | 5, S1-S2 |
+| [`docs/`](docs/) | full documentation: installation, datasets, reproduction, online use | - |
 
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
-python -m pytest -q                        # 27 tests
+pip install -e ".[all]"
+python -m pytest -q                        # 31 tests
 
 # Simulator: TrustFed vs FedAvg vs trimmed mean, with 2 infected, 1 liar, 3 poisoners,
 # 1 bad-mouthing host and a faulty leader in round 7
@@ -164,9 +201,9 @@ Expected datasets: `dataset/unsw`, `dataset/unsw_full`, `dataset/CIDDS-001`, `da
 The `summary.json` of every step in `results/v3/` is included in this repository: each table of the paper
 can be checked against it without rerunning anything. Per-run logs (`runs.jsonl`) are not included because
 they hold temporary paths of the machine that produced them; rerunning a step recreates them. The paper's
-results were produced on Windows with Python 3.13 and the package versions in `requirements-lock.txt`.
+results were produced on Windows 11 with Python 3.13.
 
-## Running the paper experiments (manual, older notes)
+## Running the agents on your own flows (manual)
 
 1. **Data.** Download CIC-IDS2017 (TrafficLabelling CSVs). Convert and spread onto hosts:
    ```python
@@ -187,3 +224,9 @@ results were produced on Windows with Python 3.13 and the package versions in `r
 - A per-flow autoencoder catches scans well but not brute force that looks like normal flows; add window-level features (connection counts) if that matters.
 - Hosts join through enrolment (new configs); there is no dynamic join message yet.
 - UDP without retransmission: relays and results are sent twice, and input agreement plus state recovery keep honest hosts in step (98% of honest host-rounds adopted a result at 10% loss in our tests); agreement assumes synchronous rounds.
+
+## Citation and licence
+
+If you use this code, please cite it; GitHub shows the reference under "Cite this repository"
+([`CITATION.cff`](CITATION.cff)). The code is released under the [MIT licence](LICENSE).
+Contributions are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
