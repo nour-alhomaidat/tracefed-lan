@@ -1,0 +1,425 @@
+{
+ "config": {
+  "data": "dataset\\CIDDS-001",
+  "inspect": false,
+  "weeks": "1,2",
+  "boot_week": 3,
+  "window": 300,
+  "hidden": 24,
+  "alarm_k": 5.0,
+  "a_crit": 0.25,
+  "n0": 3.0,
+  "theta_e": 0.5,
+  "boot": 50000,
+  "max_train": 2000,
+  "grad_clip": 5.0,
+  "policies": "none,trustfed,tracefed",
+  "worm_seeds": 0,
+  "min_observers": 3,
+  "worm_week": 3,
+  "worm_hours": 24,
+  "worm_start": 12,
+  "worm_vector": "bruteForce",
+  "vulnerable": 0.7,
+  "p_inf": 0.5,
+  "latency": 3,
+  "attack_share": 0.4,
+  "out": "results\\v3\\cidds_replay"
+ },
+ "boot_flows": 351094,
+ "features": 14,
+ "weeks": {
+  "1": {
+   "flows": 1748216,
+   "attack_flows": 744923,
+   "agents": 31,
+   "attackers": {
+    "192.168.220.16": 744923
+   },
+   "bootstrap_auc": 0.9806,
+   "attack_types": {
+    "dos": 625934,
+    "portScan": 115555,
+    "pingScan": 2328,
+    "bruteForce": 1106
+   },
+   "none": {
+    "policy": "none",
+    "rounds": 2016,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.16"
+    ],
+    "attack_flows": 744923,
+    "attack_blocked": 0,
+    "attack_blocked_pct": 0.0,
+    "benign_flows": 1003293,
+    "benign_blocked": 0,
+    "benign_blocked_pct": 0.0,
+    "healthy_host_flows": 993223,
+    "healthy_host_flows_blocked": 0,
+    "healthy_host_flows_blocked_pct": 0.0,
+    "minutes_to_isolate": {
+     "192.168.220.16": 5.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.220.10",
+     "192.168.220.13",
+     "192.168.220.14",
+     "192.168.220.2",
+     "192.168.220.4",
+     "192.168.220.5"
+    ],
+    "mean_benign_untrusted_per_round": 0.06,
+    "mean_quarantined_per_round": 0.0,
+    "per_attack_type": {
+     "dos": {
+      "flows": 625934,
+      "to_agents": 625934,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "portScan": {
+      "flows": 115555,
+      "to_agents": 99401,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "pingScan": {
+      "flows": 2328,
+      "to_agents": 129,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "bruteForce": {
+      "flows": 1106,
+      "to_agents": 1106,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     }
+    },
+    "normal_flows": 298830,
+    "normal_flows_blocked": 0,
+    "normal_flows_blocked_pct": 0.0
+   },
+   "trustfed": {
+    "policy": "trustfed",
+    "rounds": 2016,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.16"
+    ],
+    "attack_flows": 744923,
+    "attack_blocked": 252575,
+    "attack_blocked_pct": 33.91,
+    "benign_flows": 1003293,
+    "benign_blocked": 9748,
+    "benign_blocked_pct": 0.972,
+    "healthy_host_flows": 993223,
+    "healthy_host_flows_blocked": 6041,
+    "healthy_host_flows_blocked_pct": 0.608,
+    "minutes_to_isolate": {
+     "192.168.220.16": 5.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.220.10",
+     "192.168.220.13",
+     "192.168.220.14",
+     "192.168.220.2",
+     "192.168.220.4",
+     "192.168.220.5"
+    ],
+    "mean_benign_untrusted_per_round": 0.06,
+    "mean_quarantined_per_round": 0.0,
+    "per_attack_type": {
+     "dos": {
+      "flows": 625934,
+      "to_agents": 625934,
+      "blocked": 182509,
+      "blocked_pct_of_enforceable": 29.16
+     },
+     "portScan": {
+      "flows": 115555,
+      "to_agents": 99401,
+      "blocked": 69838,
+      "blocked_pct_of_enforceable": 70.26
+     },
+     "pingScan": {
+      "flows": 2328,
+      "to_agents": 129,
+      "blocked": 44,
+      "blocked_pct_of_enforceable": 34.11
+     },
+     "bruteForce": {
+      "flows": 1106,
+      "to_agents": 1106,
+      "blocked": 184,
+      "blocked_pct_of_enforceable": 16.64
+     }
+    },
+    "normal_flows": 298830,
+    "normal_flows_blocked": 5108,
+    "normal_flows_blocked_pct": 1.709
+   },
+   "tracefed": {
+    "policy": "tracefed",
+    "rounds": 2016,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.16"
+    ],
+    "attack_flows": 744923,
+    "attack_blocked": 563111,
+    "attack_blocked_pct": 75.59,
+    "benign_flows": 1003293,
+    "benign_blocked": 261052,
+    "benign_blocked_pct": 26.02,
+    "healthy_host_flows": 993223,
+    "healthy_host_flows_blocked": 257713,
+    "healthy_host_flows_blocked_pct": 25.947,
+    "minutes_to_isolate": {
+     "192.168.220.16": 5.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.200.8",
+     "192.168.200.9",
+     "192.168.220.2",
+     "192.168.220.5",
+     "192.168.220.9"
+    ],
+    "mean_benign_untrusted_per_round": 0.08,
+    "mean_quarantined_per_round": 0.65,
+    "per_attack_type": {
+     "dos": {
+      "flows": 625934,
+      "to_agents": 625934,
+      "blocked": 481946,
+      "blocked_pct_of_enforceable": 77.0
+     },
+     "portScan": {
+      "flows": 115555,
+      "to_agents": 99401,
+      "blocked": 80782,
+      "blocked_pct_of_enforceable": 81.27
+     },
+     "pingScan": {
+      "flows": 2328,
+      "to_agents": 129,
+      "blocked": 74,
+      "blocked_pct_of_enforceable": 57.36
+     },
+     "bruteForce": {
+      "flows": 1106,
+      "to_agents": 1106,
+      "blocked": 309,
+      "blocked_pct_of_enforceable": 27.94
+     }
+    },
+    "normal_flows": 298830,
+    "normal_flows_blocked": 27575,
+    "normal_flows_blocked_pct": 9.228
+   }
+  },
+  "2": {
+   "flows": 2120782,
+   "attack_flows": 907893,
+   "agents": 30,
+   "attackers": {
+    "192.168.220.15": 907893
+   },
+   "bootstrap_auc": 0.9792,
+   "attack_types": {
+    "dos": 854250,
+    "portScan": 49294,
+    "bruteForce": 2689,
+    "pingScan": 1660
+   },
+   "none": {
+    "policy": "none",
+    "rounds": 1968,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.15"
+    ],
+    "attack_flows": 907893,
+    "attack_blocked": 0,
+    "attack_blocked_pct": 0.0,
+    "benign_flows": 1212889,
+    "benign_blocked": 0,
+    "benign_blocked_pct": 0.0,
+    "healthy_host_flows": 1202171,
+    "healthy_host_flows_blocked": 0,
+    "healthy_host_flows_blocked_pct": 0.0,
+    "minutes_to_isolate": {
+     "192.168.220.15": 10.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.220.11",
+     "192.168.220.16",
+     "192.168.220.5",
+     "192.168.220.9"
+    ],
+    "mean_benign_untrusted_per_round": 0.04,
+    "mean_quarantined_per_round": 0.0,
+    "per_attack_type": {
+     "dos": {
+      "flows": 854250,
+      "to_agents": 854250,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "portScan": {
+      "flows": 49294,
+      "to_agents": 38611,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "bruteForce": {
+      "flows": 2689,
+      "to_agents": 2689,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     },
+     "pingScan": {
+      "flows": 1660,
+      "to_agents": 156,
+      "blocked": 0,
+      "blocked_pct_of_enforceable": 0.0
+     }
+    },
+    "normal_flows": 317142,
+    "normal_flows_blocked": 0,
+    "normal_flows_blocked_pct": 0.0
+   },
+   "trustfed": {
+    "policy": "trustfed",
+    "rounds": 1968,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.15"
+    ],
+    "attack_flows": 907893,
+    "attack_blocked": 247779,
+    "attack_blocked_pct": 27.29,
+    "benign_flows": 1212889,
+    "benign_blocked": 4289,
+    "benign_blocked_pct": 0.354,
+    "healthy_host_flows": 1202171,
+    "healthy_host_flows_blocked": 3423,
+    "healthy_host_flows_blocked_pct": 0.285,
+    "minutes_to_isolate": {
+     "192.168.220.15": 10.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.220.11",
+     "192.168.220.16",
+     "192.168.220.5",
+     "192.168.220.9"
+    ],
+    "mean_benign_untrusted_per_round": 0.04,
+    "mean_quarantined_per_round": 0.0,
+    "per_attack_type": {
+     "dos": {
+      "flows": 854250,
+      "to_agents": 854250,
+      "blocked": 243162,
+      "blocked_pct_of_enforceable": 28.46
+     },
+     "portScan": {
+      "flows": 49294,
+      "to_agents": 38611,
+      "blocked": 4498,
+      "blocked_pct_of_enforceable": 11.65
+     },
+     "bruteForce": {
+      "flows": 2689,
+      "to_agents": 2689,
+      "blocked": 7,
+      "blocked_pct_of_enforceable": 0.26
+     },
+     "pingScan": {
+      "flows": 1660,
+      "to_agents": 156,
+      "blocked": 112,
+      "blocked_pct_of_enforceable": 71.79
+     }
+    },
+    "normal_flows": 317142,
+    "normal_flows_blocked": 3029,
+    "normal_flows_blocked_pct": 0.955
+   },
+   "tracefed": {
+    "policy": "tracefed",
+    "rounds": 1968,
+    "hosts": 778,
+    "attackers": [
+     "192.168.220.15"
+    ],
+    "attack_flows": 907893,
+    "attack_blocked": 313738,
+    "attack_blocked_pct": 34.56,
+    "benign_flows": 1212889,
+    "benign_blocked": 229493,
+    "benign_blocked_pct": 18.921,
+    "healthy_host_flows": 1202171,
+    "healthy_host_flows_blocked": 227131,
+    "healthy_host_flows_blocked_pct": 18.893,
+    "minutes_to_isolate": {
+     "192.168.220.15": 10.0
+    },
+    "benign_hosts_ever_untrusted": [
+     "192.168.100.4",
+     "192.168.100.5",
+     "192.168.100.6",
+     "192.168.220.11",
+     "192.168.220.13",
+     "192.168.220.16",
+     "192.168.220.5",
+     "192.168.220.7",
+     "192.168.220.9"
+    ],
+    "mean_benign_untrusted_per_round": 0.15,
+    "mean_quarantined_per_round": 1.24,
+    "per_attack_type": {
+     "dos": {
+      "flows": 854250,
+      "to_agents": 854250,
+      "blocked": 297688,
+      "blocked_pct_of_enforceable": 34.85
+     },
+     "portScan": {
+      "flows": 49294,
+      "to_agents": 38611,
+      "blocked": 15844,
+      "blocked_pct_of_enforceable": 41.03
+     },
+     "bruteForce": {
+      "flows": 2689,
+      "to_agents": 2689,
+      "blocked": 92,
+      "blocked_pct_of_enforceable": 3.42
+     },
+     "pingScan": {
+      "flows": 1660,
+      "to_agents": 156,
+      "blocked": 114,
+      "blocked_pct_of_enforceable": 73.08
+     }
+    },
+    "normal_flows": 317142,
+    "normal_flows_blocked": 58604,
+    "normal_flows_blocked_pct": 18.479
+   }
+  }
+ }
+}

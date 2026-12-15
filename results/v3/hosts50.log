@@ -1,0 +1,8 @@
+UNSW-NB15 loaded: 57 features, 37000 benign / 45332 attack training flows, 56000 / 119341 test flows
+
+E0 outbreak (UNSW-NB15 flows)
+  policy=none  infected_final_mean=35.85  infected_final_std=3.37  infected_final_ci95=1.61  healthy_blocked_per_round=0.0  latent_blocked_per_round=0.0  precision=1.0  recall=0.156  f1=0.27  fpr=0.0  auc_last_mean=0.823  auc_min=0.771
+  policy=trustfed  infected_final_mean=29.65  infected_final_std=12.37  infected_final_ci95=5.93  healthy_blocked_per_round=0.0  latent_blocked_per_round=0.0  precision=0.999  recall=0.358  f1=0.527  fpr=0.0  auc_last_mean=0.83  auc_min=0.785
+  policy=tracefed  infected_final_mean=3.05  infected_final_std=1.24  infected_final_ci95=0.6  healthy_blocked_per_round=1.4  latent_blocked_per_round=0.18  precision=0.685  recall=0.999  f1=0.813  fpr=0.03  auc_last_mean=0.848  auc_min=0.818
+
+done in 366s; results in results\v3\hosts50

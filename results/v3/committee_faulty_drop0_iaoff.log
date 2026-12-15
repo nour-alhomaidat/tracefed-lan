@@ -1,0 +1,17 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-ajxbq1bd
+roles: faulty-leader:10.0.0.3,infected:10.0.0.7
+
+round  65: untrusted=['10.0.0.7'] quarantined=['10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=['10.0.0.3']
+round  66: untrusted=['10.0.0.3'] quarantined=['10.0.0.2', '10.0.0.4', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round  67: untrusted=['10.0.0.3'] quarantined=['10.0.0.2', '10.0.0.4', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round  68: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=['10.0.0.3']
+round  69: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round  70: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round  71: untrusted=['10.0.0.3'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=['10.0.0.3']
+round  85: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round  86: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+cost per host per round: 13.1 messages, 14.9 KiB sent (max 27.0 KiB, a leader), 10 ms CPU
+
+agreement: honest hosts adopted conflicting results in 0 of 9 rounds []
+liveness: 54 of 60 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-ajxbq1bd)

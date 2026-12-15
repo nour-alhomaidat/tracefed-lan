@@ -1,0 +1,7 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-6w3jw7_f
+roles: byz-leader:10.0.0.2,equivocator:10.0.0.5,infected:10.0.0.7
+
+
+agreement: honest hosts adopted conflicting results in 0 of 0 rounds []
+liveness: 0 of 50 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-6w3jw7_f)

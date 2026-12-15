@@ -1,0 +1,23 @@
+Monday: 227,207 benign LAN flows, 80 features, bootstrap in 8s
+
+=== Tuesday: 220,456 flows, 13,835 attacks, 14 agents; bootstrap AUC 0.9389
+[Tuesday/none] 2s  attack blocked 0.0%  healthy blocked 0.0%  isolate (min) {'172.16.0.1': None}  benign ever untrusted 2  quarantined/round 0.0
+[Tuesday/trustfed] 3s  attack blocked 0.0%  healthy blocked 16.183%  isolate (min) {'172.16.0.1': None}  benign ever untrusted 2  quarantined/round 0.0
+[Tuesday/tracefed] 2s  attack blocked 0.0%  healthy blocked 32.885%  isolate (min) {'172.16.0.1': None}  benign ever untrusted 2  quarantined/round 1.54
+
+=== Wednesday: 475,303 flows, 252,672 attacks, 14 agents; bootstrap AUC 0.9686
+[Wednesday/none] 4s  attack blocked 0.0%  healthy blocked 0.0%  isolate (min) {'172.16.0.1': None}  benign ever untrusted 2  quarantined/round 0.0
+[Wednesday/trustfed] 4s  attack blocked 0.0%  healthy blocked 15.23%  isolate (min) {'172.16.0.1': None}  benign ever untrusted 2  quarantined/round 0.0
+[Wednesday/tracefed] 4s  attack blocked 1.44%  healthy blocked 23.821%  isolate (min) {'172.16.0.1': 55.0}  benign ever untrusted 2  quarantined/round 1.39
+
+=== Thursday: 260,727 flows, 2,216 attacks, 14 agents; bootstrap AUC 0.8987
+[Thursday/none] 3s  attack blocked 0.0%  healthy blocked 0.0%  isolate (min) {'172.16.0.1': None, '192.168.10.8': 50.0}  benign ever untrusted 5  quarantined/round 0.0
+[Thursday/trustfed] 3s  attack blocked 0.0%  healthy blocked 17.504%  isolate (min) {'172.16.0.1': None, '192.168.10.8': 50.0}  benign ever untrusted 5  quarantined/round 0.0
+[Thursday/tracefed] 2s  attack blocked 0.0%  healthy blocked 35.638%  isolate (min) {'172.16.0.1': None, '192.168.10.8': 50.0}  benign ever untrusted 4  quarantined/round 2.07
+
+=== Friday: 515,818 flows, 288,919 attacks, 14 agents; bootstrap AUC 0.9438
+[Friday/none] 4s  attack blocked 0.0%  healthy blocked 0.0%  isolate (min) {'172.16.0.1': 200.0, '192.168.10.14': None, '192.168.10.15': None, '192.168.10.5': None, '192.168.10.50': -410.0, '192.168.10.8': None, '192.168.10.9': None, '205.174.165.73': None}  benign ever untrusted 1  quarantined/round 0.0
+[Friday/trustfed] 4s  attack blocked 0.0%  healthy blocked 18.719%  isolate (min) {'172.16.0.1': 200.0, '192.168.10.14': None, '192.168.10.15': None, '192.168.10.5': None, '192.168.10.50': -410.0, '192.168.10.8': None, '192.168.10.9': None, '205.174.165.73': None}  benign ever untrusted 1  quarantined/round 0.0
+[Friday/tracefed] 4s  attack blocked 0.19%  healthy blocked 43.269%  isolate (min) {'172.16.0.1': 195.0, '192.168.10.14': None, '192.168.10.15': None, '192.168.10.5': None, '192.168.10.50': -410.0, '192.168.10.8': None, '192.168.10.9': None, '205.174.165.73': 25.0}  benign ever untrusted 1  quarantined/round 1.51
+
+done in 76s -> results\v3\cic_replay

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+
+# keys and per-host configs written by trustfed.enroll (contain private keys)
+configs/
+
+# datasets: large and published elsewhere (see README for download links)
+dataset/
+data/
+unsw/
+unsw_full/
+
+# local files that are not part of the code
+*.zip
+*.docx
+*.pdf
+New folder/
+
+# per-run logs hold local temporary paths; the summary.json files are kept
+results/**/runs.jsonl
+results/check/
+results/**/pareto_parts/

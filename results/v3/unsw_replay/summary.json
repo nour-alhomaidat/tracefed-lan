@@ -1,0 +1,115 @@
+{
+ "bootstrap_detector_auc_day2": 0.8988,
+ "config": {
+  "data": "dataset\\unsw_full",
+  "window": 300,
+  "hidden": 24,
+  "alarm_k": 5.0,
+  "a_crit": 0.25,
+  "n0": 3.0,
+  "theta_e": 0.5,
+  "boot": 50000,
+  "max_train": 2000,
+  "grad_clip": 0.0,
+  "policies": "none,trustfed,tracefed",
+  "worm_seeds": 0,
+  "vulnerable": 0.7,
+  "p_inf": 0.3,
+  "latency": 3,
+  "attack_share": 0.4,
+  "out": "results\\v3\\unsw_replay"
+ },
+ "none": {
+  "policy": "none",
+  "rounds": 141,
+  "hosts": 44,
+  "attackers": [
+   "175.45.176.0",
+   "175.45.176.1",
+   "175.45.176.2",
+   "175.45.176.3"
+  ],
+  "attack_flows": 299068,
+  "attack_blocked": 0,
+  "attack_blocked_pct": 0.0,
+  "benign_flows": 1148786,
+  "benign_blocked": 0,
+  "benign_blocked_pct": 0.0,
+  "healthy_host_flows": 1113671,
+  "healthy_host_flows_blocked": 0,
+  "healthy_host_flows_blocked_pct": 0.0,
+  "minutes_to_isolate": {
+   "175.45.176.0": 15.0,
+   "175.45.176.1": 15.0,
+   "175.45.176.2": 15.0,
+   "175.45.176.3": 15.0
+  },
+  "benign_hosts_ever_untrusted": [
+   "10.40.85.10"
+  ],
+  "mean_benign_untrusted_per_round": 0.33,
+  "mean_quarantined_per_round": 0.0
+ },
+ "trustfed": {
+  "policy": "trustfed",
+  "rounds": 141,
+  "hosts": 44,
+  "attackers": [
+   "175.45.176.0",
+   "175.45.176.1",
+   "175.45.176.2",
+   "175.45.176.3"
+  ],
+  "attack_flows": 299068,
+  "attack_blocked": 298946,
+  "attack_blocked_pct": 99.96,
+  "benign_flows": 1148786,
+  "benign_blocked": 35076,
+  "benign_blocked_pct": 3.053,
+  "healthy_host_flows": 1113671,
+  "healthy_host_flows_blocked": 193,
+  "healthy_host_flows_blocked_pct": 0.017,
+  "minutes_to_isolate": {
+   "175.45.176.0": 15.0,
+   "175.45.176.1": 15.0,
+   "175.45.176.2": 15.0,
+   "175.45.176.3": 15.0
+  },
+  "benign_hosts_ever_untrusted": [
+   "10.40.85.10"
+  ],
+  "mean_benign_untrusted_per_round": 0.33,
+  "mean_quarantined_per_round": 0.0
+ },
+ "tracefed": {
+  "policy": "tracefed",
+  "rounds": 141,
+  "hosts": 44,
+  "attackers": [
+   "175.45.176.0",
+   "175.45.176.1",
+   "175.45.176.2",
+   "175.45.176.3"
+  ],
+  "attack_flows": 299068,
+  "attack_blocked": 298946,
+  "attack_blocked_pct": 99.96,
+  "benign_flows": 1148786,
+  "benign_blocked": 35396,
+  "benign_blocked_pct": 3.081,
+  "healthy_host_flows": 1113671,
+  "healthy_host_flows_blocked": 513,
+  "healthy_host_flows_blocked_pct": 0.046,
+  "minutes_to_isolate": {
+   "175.45.176.0": 15.0,
+   "175.45.176.1": 15.0,
+   "175.45.176.2": 15.0,
+   "175.45.176.3": 15.0
+  },
+  "benign_hosts_ever_untrusted": [
+   "10.40.85.10"
+  ],
+  "mean_benign_untrusted_per_round": 0.33,
+  "mean_quarantined_per_round": 1.37
+ }
+}

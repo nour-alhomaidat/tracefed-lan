@@ -1,0 +1,12 @@
+week 4: 354,695 benign internal flows, 14 features, bootstrap in 20s
+
+worm on week 3 (24 h: 51,362 real flows, 30 hosts); 3,795 real bruteForce flows as the worm's payload; p_inf 0.5, latency 3
+[worm/none] 19s  infected per seed [16, 1, 20, 18, 15, 16, 20, 19, 16, 1]  mean 14.2 ± 5.13  healthy flows blocked 0.0%  quarantined/round 0.0
+[worm/trustfed] 18s  infected per seed [16, 1, 19, 18, 15, 16, 19, 18, 17, 1]  mean 14.0 ± 4.99  healthy flows blocked 5.82%  quarantined/round 0.0
+[worm/pwc] 17s  infected per seed [16, 1, 20, 16, 14, 17, 18, 18, 17, 1]  mean 13.8 ± 4.95  healthy flows blocked 24.978%  quarantined/round 3.98
+[worm/tracefed] 19s  infected per seed [16, 1, 20, 16, 14, 16, 18, 16, 17, 1]  mean 13.5 ± 4.84  healthy flows blocked 21.398%  quarantined/round 1.66
+  p (infected, none vs tracefed) = 0.189
+  p (infected, trustfed vs tracefed) = 0.253
+  p (infected, pwc vs tracefed) = 0.4974
+
+results in results\v3\cidds_worm/worm_summary.json

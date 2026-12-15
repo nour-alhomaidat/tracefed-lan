@@ -1,0 +1,8 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-2shc0zem
+roles: byz-leader:10.0.0.2,equivocator:10.0.0.5,infected:10.0.0.7
+
+round  18: untrusted=[] quarantined=[] rejected=[] faulty=['10.0.0.3']
+
+agreement: honest hosts adopted conflicting results in 0 of 1 rounds []
+liveness: 3 of 50 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-2shc0zem)

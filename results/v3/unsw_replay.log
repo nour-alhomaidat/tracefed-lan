@@ -1,0 +1,61 @@
+loaded 2,531,990 flows in 23s; day 2: 1,447,854 flows, 299,068 attacks, 41 sources; features 62
+bootstrap detector AUC on day 2: 0.8988
+
+[none] 10s
+  policy: none
+  rounds: 141
+  hosts: 44
+  attackers: ['175.45.176.0', '175.45.176.1', '175.45.176.2', '175.45.176.3']
+  attack_flows: 299068
+  attack_blocked: 0
+  attack_blocked_pct: 0.0
+  benign_flows: 1148786
+  benign_blocked: 0
+  benign_blocked_pct: 0.0
+  healthy_host_flows: 1113671
+  healthy_host_flows_blocked: 0
+  healthy_host_flows_blocked_pct: 0.0
+  minutes_to_isolate: {'175.45.176.0': 15.0, '175.45.176.1': 15.0, '175.45.176.2': 15.0, '175.45.176.3': 15.0}
+  benign_hosts_ever_untrusted: ['10.40.85.10']
+  mean_benign_untrusted_per_round: 0.33
+  mean_quarantined_per_round: 0.0
+
+[trustfed] 10s
+  policy: trustfed
+  rounds: 141
+  hosts: 44
+  attackers: ['175.45.176.0', '175.45.176.1', '175.45.176.2', '175.45.176.3']
+  attack_flows: 299068
+  attack_blocked: 298946
+  attack_blocked_pct: 99.96
+  benign_flows: 1148786
+  benign_blocked: 35076
+  benign_blocked_pct: 3.053
+  healthy_host_flows: 1113671
+  healthy_host_flows_blocked: 193
+  healthy_host_flows_blocked_pct: 0.017
+  minutes_to_isolate: {'175.45.176.0': 15.0, '175.45.176.1': 15.0, '175.45.176.2': 15.0, '175.45.176.3': 15.0}
+  benign_hosts_ever_untrusted: ['10.40.85.10']
+  mean_benign_untrusted_per_round: 0.33
+  mean_quarantined_per_round: 0.0
+
+[tracefed] 10s
+  policy: tracefed
+  rounds: 141
+  hosts: 44
+  attackers: ['175.45.176.0', '175.45.176.1', '175.45.176.2', '175.45.176.3']
+  attack_flows: 299068
+  attack_blocked: 298946
+  attack_blocked_pct: 99.96
+  benign_flows: 1148786
+  benign_blocked: 35396
+  benign_blocked_pct: 3.081
+  healthy_host_flows: 1113671
+  healthy_host_flows_blocked: 513
+  healthy_host_flows_blocked_pct: 0.046
+  minutes_to_isolate: {'175.45.176.0': 15.0, '175.45.176.1': 15.0, '175.45.176.2': 15.0, '175.45.176.3': 15.0}
+  benign_hosts_ever_untrusted: ['10.40.85.10']
+  mean_benign_untrusted_per_round: 0.33
+  mean_quarantined_per_round: 1.37
+
+done in 53s -> results\v3\unsw_replay

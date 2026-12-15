@@ -1,0 +1,8 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-ibqgxbkm
+roles: infected:10.0.0.7
+
+round 944: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.4'] rejected=[] faulty=['10.0.0.3']
+
+agreement: honest hosts adopted conflicting results in 0 of 1 rounds []
+liveness: 7 of 70 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-ibqgxbkm)

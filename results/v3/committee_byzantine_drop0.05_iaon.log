@@ -1,0 +1,19 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-zl33mv2z
+roles: byz-leader:10.0.0.2,equivocator:10.0.0.5,infected:10.0.0.7
+
+round   3: untrusted=['10.0.0.5'] quarantined=[] rejected=[] faulty=[]
+round   4: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round   5: untrusted=['10.0.0.2', '10.0.0.5'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round   6: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round   7: untrusted=['10.0.0.2', '10.0.0.5'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round   8: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round   9: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round  10: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round  11: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+round  12: untrusted=['10.0.0.2', '10.0.0.5', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=[]
+cost per host per round: 51.5 messages, 53.5 KiB sent (max 125.7 KiB, a leader), 22 ms CPU
+input agreement: 277 relay messages, 271.0 KiB per round (all leaders)
+
+agreement: honest hosts adopted conflicting results in 0 of 10 rounds []
+liveness: 50 of 50 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-zl33mv2z)

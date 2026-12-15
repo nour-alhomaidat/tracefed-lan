@@ -1,0 +1,19 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-6kgp90rl
+roles: infected:10.0.0.7
+
+round 825: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.6'] rejected=[] faulty=[]
+round 826: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.6'] rejected=[] faulty=[]
+round 827: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 828: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 829: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 830: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 831: untrusted=[] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round 832: untrusted=[] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6', '10.0.0.7'] rejected=[] faulty=[]
+round 833: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 834: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+cost per host per round: 57.6 messages, 67.3 KiB sent (max 148.7 KiB, a leader), 19 ms CPU
+input agreement: 315 relay messages, 342.0 KiB per round (all leaders)
+
+agreement: honest hosts adopted conflicting results in 0 of 10 rounds []
+liveness: 70 of 70 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-6kgp90rl)

@@ -1,0 +1,11 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-w1a4sogw
+roles: faulty-leader:10.0.0.3,infected:10.0.0.7
+
+round 102: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4', '10.0.0.6'] rejected=[] faulty=['10.0.0.3']
+round 103: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 104: untrusted=['10.0.0.3', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.4', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=['10.0.0.7']
+cost per host per round: 9.9 messages, 12.5 KiB sent (max 21.6 KiB, a leader), 18 ms CPU
+
+agreement: honest hosts adopted conflicting results in 0 of 3 rounds []
+liveness: 16 of 60 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-w1a4sogw)

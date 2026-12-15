@@ -1,0 +1,12 @@
+wrote 7 configs to <home>\AppData\Local\Temp\trustfed-demo-j4kv7n50
+roles: byz-leader:10.0.0.2,equivocator:10.0.0.5,infected:10.0.0.7
+
+round 992: untrusted=['10.0.0.7'] quarantined=['10.0.0.2', '10.0.0.6'] rejected=[] faulty=[]
+round 993: untrusted=['10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=['10.0.0.4']
+round 994: untrusted=['10.0.0.4', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=[]
+round 995: untrusted=['10.0.0.4', '10.0.0.7'] quarantined=['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.5', '10.0.0.6'] rejected=[] faulty=['10.0.0.7']
+cost per host per round: 11.3 messages, 17.0 KiB sent (max 41.7 KiB, a leader), 14 ms CPU
+
+agreement: honest hosts adopted conflicting results in 0 of 4 rounds []
+liveness: 18 of 50 honest host-rounds adopted a result
+all honest hosts adopted the same result every round: True  (logs in <home>\AppData\Local\Temp\trustfed-demo-j4kv7n50)

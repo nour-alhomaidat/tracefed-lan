@@ -1,0 +1,19 @@
+week 3: 351,094 benign internal flows, 14 features, bootstrap in 226s
+
+=== week 1: 1,748,216 flows, 744,923 attack flows, 31 agents; attackers {'192.168.220.16': 744923}; bootstrap AUC 0.9806
+[week1/none] 68s  attack blocked 0.0%  healthy blocked 0.0% (normal-class 0.0%)  isolate (min) {'192.168.220.16': 5.0}  benign ever untrusted 8  quarantined/round 0.0
+   per attack type, % blocked: {'dos': 0.0, 'portScan': 0.0, 'pingScan': 0.0, 'bruteForce': 0.0}
+[week1/trustfed] 244s  attack blocked 33.91%  healthy blocked 0.608% (normal-class 1.709%)  isolate (min) {'192.168.220.16': 5.0}  benign ever untrusted 8  quarantined/round 0.0
+   per attack type, % blocked: {'dos': 29.16, 'portScan': 70.26, 'pingScan': 34.11, 'bruteForce': 16.64}
+[week1/tracefed] 71s  attack blocked 75.59%  healthy blocked 25.947% (normal-class 9.228%)  isolate (min) {'192.168.220.16': 5.0}  benign ever untrusted 7  quarantined/round 0.65
+   per attack type, % blocked: {'dos': 77.0, 'portScan': 81.27, 'pingScan': 57.36, 'bruteForce': 27.94}
+
+=== week 2: 2,120,782 flows, 907,893 attack flows, 30 agents; attackers {'192.168.220.15': 907893}; bootstrap AUC 0.9792
+[week2/none] 90s  attack blocked 0.0%  healthy blocked 0.0% (normal-class 0.0%)  isolate (min) {'192.168.220.15': 10.0}  benign ever untrusted 6  quarantined/round 0.0
+   per attack type, % blocked: {'dos': 0.0, 'portScan': 0.0, 'bruteForce': 0.0, 'pingScan': 0.0}
+[week2/trustfed] 70s  attack blocked 27.29%  healthy blocked 0.285% (normal-class 0.955%)  isolate (min) {'192.168.220.15': 10.0}  benign ever untrusted 6  quarantined/round 0.0
+   per attack type, % blocked: {'dos': 28.46, 'portScan': 11.65, 'bruteForce': 0.26, 'pingScan': 71.79}
+[week2/tracefed] 102s  attack blocked 34.56%  healthy blocked 18.893% (normal-class 18.479%)  isolate (min) {'192.168.220.15': 10.0}  benign ever untrusted 9  quarantined/round 1.24
+   per attack type, % blocked: {'dos': 34.85, 'portScan': 41.03, 'bruteForce': 3.42, 'pingScan': 73.08}
+
+done in 941s -> results\v3\cidds_replay

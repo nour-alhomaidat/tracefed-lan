@@ -1,0 +1,5 @@
+numpy>=1.26
+cryptography>=42
+flwr>=1.20          # only for trustfed/flower_strategy.py
+pytest>=8           # tests
+# mininet is installed with apt on the VM (sudo apt install mininet), not with pip
