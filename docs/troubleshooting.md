@@ -3,6 +3,7 @@
 | Problem | Cause and fix |
 | --- | --- |
 | `python` is not found, or runs an old version (Windows) | Use the launcher: `py -3.13 -m venv .venv`, then activate the environment; inside it `python` is the right version. |
+| `tracefed-run-all` (or another `tracefed-*` command) is not recognised on Windows, and pip warned that the scripts folder "is not on PATH" | Either run the module instead (`py -3.13 -m sim.run_all`, see the table in [Installation](installation.md)), or add the folder once in PowerShell: `$u = [Environment]::GetEnvironmentVariable('Path','User'); [Environment]::SetEnvironmentVariable('Path', "$u;$env:LOCALAPPDATA\Programs\Python\Python313\Scripts", 'User')`, then close and reopen the terminal. Inside a virtual environment this does not happen. |
 | `pip install -e .` fails with "setup.py not found" or a build error | Update pip and setuptools first: `python -m pip install -U pip setuptools wheel`. |
 | `ModuleNotFoundError: pandas` | Install the replay extra: `pip install -e ".[replay]"`. |
 | The test about Flower is skipped | Expected without Flower; install `".[flower]"` to run it. |
