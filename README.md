@@ -4,28 +4,41 @@ Retrospective, peer-observed contact tracing for proactive and reversible worm c
 Reference implementation for the paper *TraceFed-LAN: Retrospective, Peer-Observed Contact Tracing for Proactive and Reversible Worm Containment in Local Area Networks*.
 The Python package is still called `trustfed`; exposure tracing lives in `trustfed/exposure.py`.
 
-## الفكرة الجديدة: تتبّع المخالطين
+## The idea: contact tracing for worms
 
-عندما ينكشف جهاز مصاب (صار يرسل حركة هجومية)، يبحث القادة في «سجل المخالطة» عن الأجهزة التي استقبلت منه حركة مشبوهة خلال آخر 3 جولات، ويضعونها في **منطقة حجر (quarantine)** قبل أن تظهر عليها أعراض الإصابة. الجهاز المحجور: لا يستطيع إرسال حركة للآخرين، ولا يشارك في التدريب، لكنه يستمر بالإبلاغ عمّا يراه، ويخرج من الحجر تلقائياً بعد 4 جولات بلا أعراض. وإذا تبيّن أن جهازاً شارك في التدريب مؤخراً كان مصاباً، يُرجَع النموذج إلى نسخة قبل مشاركته.
+When a host is found to be spreading (it starts sending attack traffic), the leaders look back over the
+contact reports of the last W rounds for the hosts that accepted anomalous traffic from it, score their
+exposure, and put the exposed hosts in a **quarantine zone** before they show symptoms. A quarantined host
+cannot send traffic to others and does not take part in training, but it keeps reporting what it observes,
+and it is released automatically after Q rounds without symptoms.
 
 ```bash
 python -m sim.outbreak --hosts 30 --rounds 25 --seeds 5     # worm outbreak: none vs TrustFed vs TraceFed
 ```
 
-## ملخص بالعربي
+## How it works
 
-كل جهاز في الشبكة يشغّل وكيلاً (agent). في كل جولة:
+Every host runs an agent. In each round:
 
-1. الجهاز يرسل لقادة الشبكة درجة وضعه الأمني، وملاحظاته عن الحركة التي استقبلها من كل جار (نسبة التدفقات الشاذة حسب نموذج الـ autoencoder المشترك)، وتحديث النموذج إذا كان موثوقاً.
-2. القادة (2f+1) يفحصون المنافذ المفتوحة لكل جهاز، ويحسبون الثقة = وضع أمني موثّق + سلوك يقيسه الجيران (الوسيط)، ويجمعون تحديثات الأجهزة الموثوقة غير المحجورة بقاعدة Krum.
-3. يتفق القادة أولاً على المدخلات نفسها (بث موثّق Dolev–Strong)، ثم يرسل كل قائد النتيجة مع بصمتها وتصويته الموقّع، وكل جهاز يعتمد النتيجة التي يتفق عليها f+1 قادة؛ القائد المخالف يُكشف من رسائله الموقّعة.
-4. كل جهاز يرفض الاتصالات القادمة من المنطقة غير الموثوقة (nftables).
+1. The host sends the leaders its posture score, its observations of the traffic it received from each peer
+   (the share of anomalous flows according to the shared autoencoder), and, if trusted, its model update.
+2. The leaders (2f+1) probe each host's open ports and compute trust as verified posture combined with the
+   behaviour its peers observed (median over observers); they aggregate the updates of trusted,
+   non-quarantined hosts with Krum.
+3. The leaders first agree on the same inputs (Dolev-Strong authenticated broadcast); each leader then sends
+   the result with its digest and a signed vote, and every host adopts the result that f+1 leaders agree on.
+   A deviating leader is exposed by its own signed messages.
+4. Every host drops connections from hosts in the untrusted or quarantined zone (nftables, or Windows
+   Defender Firewall).
 
-**تنبيه مهم:** البيانات الافتراضية في المحاكاة اصطناعية (`trustfed/synthetic.py`) هدفها فقط التأكد أن الكود يعمل. نتائج الورقة يجب أن تأتي من CIC-IDS2017 أو UNSW-NB15 على Mininet.
+**Note:** the default data of the quick simulation is synthetic (`trustfed/synthetic.py`) and only checks
+that the code runs. The paper's results come from `python -m sim.run_all` on real datasets (see below).
 
-## Real data without running anything on your computer / بيانات حقيقية بدون تثبيت
+## Real data without installing anything
 
-افتحي `notebooks/TraceFed_Colab.ipynb` في Google Colab (https://colab.research.google.com ← File ← Upload notebook)، وارفعي ملف المشروع عندما يُطلب، ثم Runtime ← Run all. يُنزَّل UNSW-NB15 تلقائياً وتعمل التجارب E0 و E3 و E6 في حوالي 3 دقائق، وتظهر الرسوم وتُنزَّل النتائج.
+Open `notebooks/TraceFed_Colab.ipynb` in Google Colab (https://colab.research.google.com, then File, Upload
+notebook), upload the project archive when asked, then Runtime, Run all. UNSW-NB15 is downloaded
+automatically, experiments E0, E3 and E6 run in about 3 minutes, and the plots and results are downloaded.
 
 Locally, the same in two commands:
 
@@ -92,7 +105,7 @@ python -m sim.run_sim --hosts 20 --rounds 20 --seeds 3 --policy all
 python -m sim.local_demo --hosts 7 --rounds 6 --roles infected:10.0.0.7,faulty-leader:10.0.0.1
 ```
 
-## Which platform? / أي نظام تشغيل؟
+## Which platform?
 
 | You have | Use | Command |
 | --- | --- | --- |
